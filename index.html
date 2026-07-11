@@ -1,0 +1,3795 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Монастырь — место духовного обновления</title>
+    <meta name="description" content="Сайт монастыря с информацией о духовной жизни, расписании служб, паломничестве и контактах.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --священный-пурпур: #d86ac9;
+            --благословенная-зелень: #cedfd5;
+            --небесное-сияние: rgba(137, 160, 160, 0.082);
+            --слово-истины: #111735;
+            --тихая-молитва: #5c7171;
+            --утренний-туман: #8a9999;
+            --чистота-души: #fffdf7;
+            --святая-земля: #f7f4ee;
+            --божественный-свет: #ffffff;
+            --граница-мира: #ddc8dc;
+            --тень-покоя: rgba(0, 0, 0, 0.12);
+            --глубокая-тишина: rgba(0, 0, 0, 0.2);
+            --покров-благодати: rgba(28, 17, 10, 0.65);
+            --небесный-градиент: linear-gradient(135deg, var(--священный-пурпур), #d86ac9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--слово-истины);
+            background: var(--чистота-души);
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        a, button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.2;
+            color: #213535;
+            font-weight: 600;
+        }
+
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        .container {
+            width: min(1400px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            max-width: 800px;
+            margin: 0 auto 48px;
+            text-align: center;
+            color: var(--тихая-молитва);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 52px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--небесный-градиент);
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(139, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(139, 0, 0, 0.4);
+        }
+
+        .btn-address {
+            background: linear-gradient(135deg, #dff2ff, #b9ddf7);
+            color: #28506a;
+            box-shadow: 0 8px 25px rgba(116, 168, 206, 0.35);
+        }
+
+        .btn-address:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(116, 168, 206, 0.45);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: rgba(255, 255, 255, 0.5);
+            color: #fff;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 1000;
+            background:
+                linear-gradient(rgba(255, 254, 247, 0.877), rgba(248, 247, 255, 0.842)),
+                url('foto 2/обзор.jpg') center 38% / cover no-repeat;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 6px 24px rgba(33, 53, 53, 0.14);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 18px 0;
+            position: relative;
+            z-index: 3;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            z-index: 4;
+        }
+
+        .logo-mark {
+            width: 116px;
+            height: 116px;
+            border-radius: 36px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(216, 106, 201, 0.18), rgba(206, 223, 213, 0.5));
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 25px rgba(33, 53, 53, 0.18);
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(33, 53, 53, 0.12));
+            pointer-events: none;
+        }
+
+        .logo-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-video-trigger {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-video-popover {
+            position: absolute;
+            top: calc(100% + 18px);
+            left: 72px;
+            width: min(420px, calc(100vw - 40px));
+            padding: 12px;
+            border-radius: 20px;
+            background: rgba(255, 253, 247, 0.96);
+            border: 1px solid rgba(216, 106, 201, 0.24);
+            box-shadow: 0 18px 45px rgba(33, 53, 53, 0.18);
+            backdrop-filter: blur(14px);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            z-index: 20;
+        }
+
+        .logo-video-popover::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 48px;
+            width: 16px;
+            height: 16px;
+            background: rgba(255, 253, 247, 0.96);
+            border-top: 1px solid rgba(216, 106, 201, 0.24);
+            border-left: 1px solid rgba(216, 106, 201, 0.24);
+            transform: rotate(45deg);
+        }
+
+        .logo-video-popover::after {
+            content: '';
+            position: absolute;
+            top: -18px;
+            left: 0;
+            width: 100%;
+            height: 18px;
+        }
+
+        .logo-video-trigger:hover + .logo-video-popover,
+        .logo-video-trigger:focus-visible + .logo-video-popover,
+        .logo-video-popover:hover,
+        .logo-video-popover:focus-within {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .logo-video-popover video {
+            display: block;
+            width: 100%;
+            max-height: 260px;
+            border-radius: 14px;
+            object-fit: contain;
+            background: #0f1115;
+            box-shadow: 0 12px 28px rgba(15, 17, 21, 0.22);
+            filter: contrast(1.03) saturate(1.04);
+        }
+
+        .logo-video-caption {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: var(--тихая-молитва);
+        }
+
+        .logo-text strong {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--тихая-молитва);
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #6d4a23;
+            font-family: 'Yeseva One', 'Cormorant Garamond', serif;
+            font-size: 1.24rem;
+            font-weight: 400;
+            font-variant-caps: small-caps;
+            letter-spacing: 0.08em;
+            padding: 10px 18px;
+            border-radius: 10px;
+            position: relative;
+            text-shadow: 0 1px 0 rgba(255, 248, 231, 0.72);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(140, 101, 48, 0.12), rgba(140, 101, 48, 0.95), rgba(140, 101, 48, 0.12));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+        }
+
+        nav a:hover {
+            color: #4f3415;
+            background: linear-gradient(180deg, rgba(173, 135, 75, 0.16), rgba(255, 249, 238, 0.62));
+            box-shadow: inset 0 0 0 1px rgba(140, 101, 48, 0.16);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .login-btn {
+            background: transparent;
+            color: var(--слово-истины);
+            border: 2px solid var(--граница-мира);
+            min-height: 48px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            color: var(--священный-пурпур);
+            border-color: var(--священный-пурпур);
+            background: var(--небесное-сияние);
+        }
+
+        .contact-strip {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 20px 0 24px;
+            text-align: center;
+            background: url('foto 2/обзор.jpg') center 42% / cover no-repeat;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-strip-summary {
+            max-width: 580px;
+            margin: -2px auto 14px;
+            padding: 10px 12px 12px;
+            border-radius: 18px;
+            background: rgba(255, 253, 247, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.46);
+            box-shadow:
+                0 18px 40px rgba(33, 53, 53, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.34);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .contact-strip-title {
+            margin-bottom: 16px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .messengers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .contact-panel {
+            max-width: 720px;
+            margin: 18px auto 0;
+            padding: 18px 22px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(116, 168, 206, 0.28);
+            box-shadow: 0 16px 34px rgba(33, 53, 53, 0.12);
+            backdrop-filter: blur(14px);
+            text-align: left;
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+
+        .contact-panel.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .contact-panel-title {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #4d728d;
+        }
+
+        .contact-panel-address {
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--слово-истины);
+        }
+
+        .contact-panel-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+
+        .contact-panel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--слово-истины);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .contact-panel-link:hover {
+            color: var(--священный-пурпур);
+        }
+
+        .messenger-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--божественный-свет);
+            color: var(--священный-пурпур);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            font-size: 1.3rem;
+        }
+
+        .max-icon {
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: #213535;
+        }
+
+        .messenger-icon:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(139, 0, 0, 0.2);
+        }
+
+        .messenger-icon-address {
+            background: linear-gradient(135deg, #dff2ff, #b9ddf7);
+            color: #28506a;
+            box-shadow: 0 8px 25px rgba(116, 168, 206, 0.35);
+        }
+
+        .messenger-icon-address:hover {
+            box-shadow: 0 12px 35px rgba(116, 168, 206, 0.45);
+        }
+
+        #vk-icon {
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1), 0 0 0 0 rgba(139, 0, 0, 0.3); }
+            50% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1), 0 0 0 15px rgba(139, 0, 0, 0); }
+        }
+
+        .tooltip {
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 12px);
+            transform: translateX(-50%);
+            background: #1f1f1f;
+            color: #fff;
+            border-radius: 8px;
+            padding: 8px 12px;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .messenger-icon:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            color: #fff;
+            padding: 120px 0;
+            background:
+                linear-gradient(var(--покров-благодати), var(--покров-благодати)),
+                url('foto 2/39698228.jpg') center/cover no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            color: #fff;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            margin-bottom: 24px;
+            font-weight: 700;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 32px;
+            line-height: 1.7;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-card h2 {
+            color: #fff;
+            margin-bottom: 16px;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .hero-card ul {
+            list-style: none;
+            display: grid;
+            gap: 16px;
+        }
+
+        .hero-card li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+
+        .hero-card i {
+            margin-top: 6px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Sections */
+        #features, #schedule, #about {
+            padding: 100px 0;
+        }
+
+        #gallery, #pilgrimage, #detailed-features {
+            padding: 100px 0;
+            background: var(--святая-земля);
+        }
+
+        .features-grid, .schedule-grid, .pilgrimage-grid, .about-grid {
+            display: grid;
+            gap: 32px;
+        }
+
+        .features-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .schedule-grid, .pilgrimage-grid, .about-grid {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        }
+
+        .card {
+            background: var(--божественный-свет);
+            border: 1px solid rgba(221, 214, 200, 0.6);
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 15px 35px var(--тень-покоя);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--небесный-градиент);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card {
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--небесное-сияние);
+            color: var(--священный-пурпур);
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: var(--небесный-градиент);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon::after {
+            opacity: 0.1;
+        }
+
+        .feature-card h3, .schedule-card h3, .pilgrimage-card h3, .about-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        /* Enhanced Gallery */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-tab {
+            padding: 12px 24px;
+            border: 2px solid var(--граница-мира);
+            background: var(--божественный-свет);
+            color: var(--слово-истины);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-tab.active {
+            background: var(--священный-пурпур);
+            color: #fff;
+            border-color: var(--священный-пурпур);
+        }
+
+        .gallery-tab:hover:not(.active) {
+            border-color: var(--священный-пурпур);
+            color: var(--священный-пурпур);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px var(--тень-покоя);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px var(--глубокая-тишина);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .load-more-btn {
+            display: block;
+            margin: 40px auto 0;
+            padding: 16px 32px;
+            background: var(--небесный-градиент);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .load-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 0, 0, 0.3);
+        }
+
+        .load-more-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(33, 53, 53, 0.34), rgba(0, 0, 0, 0.92));
+            z-index: 2200;
+            padding: 20px;
+            backdrop-filter: blur(12px);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 20px;
+            overflow: visible;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 20px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 5.0rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 253, 247, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            color: #213535;
+            font-size: 2.4rem;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .modal-nav:hover {
+            background: var(--божественный-свет);
+            box-shadow: 0 20px 46px rgba(0, 0, 0, 0.36);
+        }
+
+        .modal-nav:focus-visible {
+            outline: 3px solid rgba(216, 106, 201, 0.7);
+            outline-offset: 4px;
+        }
+
+        .modal-prev {
+            left: -34px;
+        }
+
+        .modal-prev:hover {
+            transform: translateY(-50%) translateX(-4px);
+        }
+
+        .modal-next {
+            right: -34px;
+        }
+
+        .modal-next:hover {
+            transform: translateY(-50%) translateX(4px);
+        }
+
+        .guide-modal,
+        .video-modal,
+        .relics-modal,
+        .spiritual-life-modal,
+        .xram-gallery-modal,
+        .schedule-modal,
+        .monastery-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2100;
+            padding: 24px;
+            background: rgba(28, 17, 10, 0.58);
+            backdrop-filter: blur(12px);
+        }
+
+        .guide-modal.active,
+        .video-modal.active,
+        .relics-modal.active,
+        .spiritual-life-modal.active,
+        .xram-gallery-modal.active,
+        .schedule-modal.active,
+        .monastery-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .guide-dialog {
+            width: min(560px, 100%);
+            max-height: min(760px, calc(100vh - 48px));
+            display: flex;
+            flex-direction: column;
+            border-radius: 28px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255, 253, 247, 0.98), rgba(247, 244, 238, 0.98));
+            border: 1px solid rgba(216, 106, 201, 0.22);
+            box-shadow: 0 28px 60px rgba(33, 53, 53, 0.22);
+        }
+
+        .video-dialog {
+            width: min(960px, 100%);
+            max-height: calc(100vh - 48px);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 18px;
+            border-radius: 28px;
+            background: rgba(15, 17, 21, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .relics-dialog,
+        .spiritual-life-dialog,
+        .schedule-dialog,
+        .monastery-dialog {
+            width: min(760px, 100%);
+            max-height: min(820px, calc(100vh - 48px));
+            display: flex;
+            flex-direction: column;
+            border-radius: 28px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255, 253, 247, 0.99), rgba(247, 244, 238, 0.98));
+            border: 1px solid rgba(140, 101, 48, 0.22);
+            box-shadow: 0 28px 60px rgba(33, 53, 53, 0.22);
+        }
+
+        .video-frame {
+            width: 100%;
+            max-height: calc(100vh - 140px);
+            border-radius: 20px;
+            background: #000;
+            object-fit: contain;
+        }
+
+        .video-close {
+            align-self: flex-end;
+            width: 46px;
+            height: 46px;
+            border: none;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-size: 1.35rem;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .video-close:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .relics-header,
+        .spiritual-life-header,
+        .schedule-header,
+        .monastery-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 24px 28px 18px;
+            border-bottom: 1px solid rgba(140, 101, 48, 0.16);
+            background: linear-gradient(180deg, rgba(255, 251, 240, 0.96), rgba(255, 253, 247, 0.82));
+        }
+
+        .relics-header h2,
+        .spiritual-life-header h2,
+        .schedule-header h2,
+        .monastery-header h2 {
+            margin: 0;
+            font-family: 'Yeseva One', 'Cormorant Garamond', serif;
+            font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+            color: #5b3b18;
+        }
+
+        .schedule-header a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(140, 101, 48, 0.28);
+            background: rgba(140, 101, 48, 0.08);
+            color: #5b3b18;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .schedule-header a:hover {
+            transform: translateY(-1px);
+            background: rgba(216, 106, 201, 0.12);
+            border-color: rgba(216, 106, 201, 0.35);
+            box-shadow: 0 12px 25px rgba(33, 53, 53, 0.12);
+        }
+
+        .schedule-header a:focus-visible {
+            outline: 3px solid rgba(216, 106, 201, 0.45);
+            outline-offset: 3px;
+        }
+
+        .relics-close,
+        .spiritual-life-close,
+        .schedule-close,
+        .monastery-close {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 14px;
+            background: rgba(140, 101, 48, 0.1);
+            color: #6d4a23;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .relics-close:hover,
+        .spiritual-life-close:hover,
+        .schedule-close:hover,
+        .monastery-close:hover {
+            transform: translateY(-1px);
+            background: rgba(140, 101, 48, 0.16);
+        }
+
+        .relics-body,
+        .spiritual-life-body,
+        .schedule-body,
+        .monastery-body {
+            padding: 24px 28px 30px;
+            overflow-y: auto;
+            color: #4d3920;
+        }
+
+        .relics-body p,
+        .spiritual-life-body p,
+        .schedule-body p,
+        .monastery-body p {
+            margin: 0 0 18px;
+            font-size: 1.04rem;
+            line-height: 1.72;
+        }
+
+        .relics-body p:last-child,
+        .spiritual-life-body p:last-child,
+        .schedule-body p:last-child,
+        .monastery-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .monastery-body ul {
+            margin: 0 0 18px;
+            padding-left: 22px;
+        }
+
+        .monastery-body li {
+            margin-bottom: 10px;
+            font-size: 1.04rem;
+            line-height: 1.72;
+        }
+
+        .monastery-body li:last-child {
+            margin-bottom: 0;
+        }
+
+        .schedule-body img {
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(33, 53, 53, 0.12);
+        }
+
+        .spiritual-life-body ul {
+            margin: 0 0 18px;
+            padding-left: 22px;
+        }
+
+        .spiritual-life-body li {
+            margin-bottom: 10px;
+            font-size: 1.04rem;
+            line-height: 1.72;
+        }
+
+        .spiritual-life-body li:last-child {
+            margin-bottom: 0;
+        }
+
+        .xram-gallery-dialog {
+            width: min(1240px, 100%);
+            max-height: calc(100vh - 48px);
+            display: flex;
+            flex-direction: column;
+            border-radius: 28px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255, 253, 247, 0.99), rgba(247, 244, 238, 0.98));
+            border: 1px solid rgba(140, 101, 48, 0.22);
+            box-shadow: 0 28px 60px rgba(33, 53, 53, 0.22);
+        }
+
+        .xram-gallery-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 24px 28px 18px;
+            border-bottom: 1px solid rgba(140, 101, 48, 0.16);
+            background: linear-gradient(180deg, rgba(255, 251, 240, 0.96), rgba(255, 253, 247, 0.82));
+        }
+
+        .xram-gallery-title-group h2 {
+            margin: 0 0 8px;
+            font-family: 'Yeseva One', 'Cormorant Garamond', serif;
+            font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+            color: #5b3b18;
+        }
+
+        .xram-gallery-title-group p {
+            margin: 0;
+            color: #7a6141;
+            font-size: 0.98rem;
+            line-height: 1.55;
+        }
+
+        .xram-gallery-close {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 14px;
+            background: rgba(140, 101, 48, 0.1);
+            color: #6d4a23;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .xram-gallery-close:hover {
+            transform: translateY(-1px);
+            background: rgba(140, 101, 48, 0.16);
+        }
+
+        .xram-gallery-body {
+            padding: 24px 28px 30px;
+            overflow-y: auto;
+        }
+
+        .xram-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .xram-gallery-item {
+            position: relative;
+            border: none;
+            padding: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #d9d0c2;
+            aspect-ratio: 4 / 3;
+            box-shadow: 0 12px 30px rgba(33, 53, 53, 0.14);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .xram-gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 34px rgba(33, 53, 53, 0.2);
+        }
+
+        .xram-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .xram-gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.18));
+            pointer-events: none;
+        }
+
+        .guide-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 22px 24px 18px;
+            border-bottom: 1px solid rgba(216, 106, 201, 0.16);
+            background: linear-gradient(135deg, rgba(216, 106, 201, 0.12), rgba(206, 223, 213, 0.52));
+        }
+
+        .guide-header-copy p {
+            margin: 0 0 6px;
+            color: #7a5f74;
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .guide-header-copy h2 {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 2.6rem);
+        }
+
+        .guide-header-copy span {
+            display: block;
+            margin-top: 6px;
+            color: var(--тихая-молитва);
+            font-size: 0.98rem;
+        }
+
+        .guide-close {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border: none;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--слово-истины);
+            font-size: 1.35rem;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(33, 53, 53, 0.12);
+        }
+
+        .guide-close:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .guide-chat {
+            flex: 1;
+            min-height: 320px;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background:
+                radial-gradient(circle at top right, rgba(216, 106, 201, 0.08), transparent 36%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.92));
+        }
+
+        .guide-message {
+            display: flex;
+        }
+
+        .guide-message-user {
+            justify-content: flex-end;
+        }
+
+        .guide-bubble {
+            max-width: min(86%, 390px);
+            padding: 14px 16px;
+            border-radius: 20px;
+            line-height: 1.65;
+            font-size: 0.98rem;
+            box-shadow: 0 12px 30px rgba(33, 53, 53, 0.08);
+        }
+
+        .guide-message-bot .guide-bubble {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(216, 106, 201, 0.18);
+            color: var(--слово-истины);
+            border-top-left-radius: 8px;
+        }
+
+        .guide-message-user .guide-bubble {
+            background: linear-gradient(135deg, rgba(216, 106, 201, 0.9), rgba(188, 110, 176, 0.88));
+            color: #fff;
+            border-top-right-radius: 8px;
+        }
+
+        .guide-form {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 12px;
+            padding: 20px 24px 16px;
+            border-top: 1px solid rgba(216, 106, 201, 0.16);
+            background: rgba(255, 252, 246, 0.96);
+        }
+
+        .guide-input {
+            width: 100%;
+            min-width: 0;
+            min-height: 52px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(216, 106, 201, 0.22);
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--слово-истины);
+            font: inherit;
+            outline: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .guide-input:focus {
+            border-color: rgba(216, 106, 201, 0.52);
+            box-shadow: 0 0 0 4px rgba(216, 106, 201, 0.12);
+        }
+
+        .guide-voice,
+        .guide-submit {
+            min-height: 52px;
+            border: none;
+            border-radius: 16px;
+            padding: 0 18px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .guide-voice {
+            min-width: 52px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--священный-пурпур);
+            border: 1px solid rgba(216, 106, 201, 0.22);
+        }
+
+        .guide-voice.recording {
+            background: linear-gradient(135deg, #d86ac9, #c45fb4);
+            color: #fff;
+            animation: guidePulse 1.2s ease-in-out infinite;
+        }
+
+        .guide-submit {
+            background: linear-gradient(135deg, #d86ac9, #c45fb4);
+            color: #fff;
+            box-shadow: 0 12px 24px rgba(216, 106, 201, 0.28);
+        }
+
+        .guide-submit:hover,
+        .guide-voice:hover {
+            transform: translateY(-1px);
+        }
+
+        .guide-status {
+            padding: 0 24px 22px;
+            color: var(--тихая-молитва);
+            font-size: 0.92rem;
+        }
+
+        @keyframes guidePulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(216, 106, 201, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 14px rgba(216, 106, 201, 0);
+            }
+        }
+
+        /* Accordion */
+        .accordion {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            background: var(--божественный-свет);
+            border: 1px solid rgba(221, 214, 200, 0.6);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .accordion-item + .accordion-item {
+            margin-top: 16px;
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: transparent;
+            border: none;
+            text-align: left;
+            padding: 24px 28px;
+            cursor: pointer;
+            color: var(--слово-истины);
+            font: inherit;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: var(--небесное-сияние);
+        }
+
+        .accordion-header::after {
+            content: '+';
+            font-size: 1.8rem;
+            color: var(--священный-пурпур);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active::after {
+            content: '−';
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 28px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .accordion-content.active {
+            max-height: 300px;
+            padding: 0 28px 28px;
+        }
+
+        /* Milk Presentation */
+        .milk-presentation {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .milk-slider {
+            background: var(--божественный-свет);
+            border: 1px solid rgba(221, 214, 200, 0.65);
+            border-radius: 22px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.11);
+            overflow: hidden;
+        }
+
+        .milk-slider-grid {
+            display: grid;
+            grid-template-columns: minmax(300px, 46%) 1fr;
+            min-height: 480px;
+        }
+
+        .milk-slider-media {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, #f3ede2 0%, var(--святая-земля) 100%);
+            border-right: 1px solid rgba(221, 214, 200, 0.65);
+        }
+
+        .milk-slider-stage {
+            position: relative;
+            flex: 1;
+            min-height: 320px;
+            overflow: hidden;
+        }
+
+        .milk-slide-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.38s ease, transform 0.45s ease;
+        }
+
+        .milk-slide-image.is-changing {
+            opacity: 0;
+            transform: scale(1.04);
+        }
+
+        .milk-slider-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .milk-slide-counter {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(17, 23, 53, 0.72);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            backdrop-filter: blur(8px);
+        }
+
+        .milk-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.88);
+            color: var(--священный-пурпур);
+            font-size: 1rem;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 10px 24px rgba(33, 53, 53, 0.18);
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .milk-nav-btn:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.06);
+            box-shadow: 0 14px 28px rgba(33, 53, 53, 0.22);
+        }
+
+        .milk-nav-prev {
+            left: 14px;
+        }
+
+        .milk-nav-next {
+            right: 14px;
+        }
+
+        .milk-slider-progress {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .milk-slider-progress-bar {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--священный-пурпур), #e88fd9);
+            transition: width 0.4s ease;
+        }
+
+        .milk-slider-thumbs {
+            display: flex;
+            gap: 10px;
+            padding: 14px 16px 16px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(216, 106, 201, 0.45) transparent;
+        }
+
+        .milk-slider-thumbs::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .milk-slider-thumbs::-webkit-scrollbar-thumb {
+            background: rgba(216, 106, 201, 0.45);
+            border-radius: 999px;
+        }
+
+        .milk-thumb {
+            flex: 0 0 78px;
+            width: 78px;
+            height: 78px;
+            padding: 0;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.62;
+            background: #d9d0c2;
+            transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .milk-thumb:hover {
+            opacity: 0.92;
+            transform: translateY(-2px);
+        }
+
+        .milk-thumb.active {
+            opacity: 1;
+            border-color: var(--священный-пурпур);
+            box-shadow: 0 8px 18px rgba(216, 106, 201, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .milk-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .milk-slider-content {
+            padding: 34px 34px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .milk-slider-content.is-changing {
+            opacity: 0;
+            transform: translateX(12px);
+        }
+
+        .milk-slide-kicker {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--священный-пурпур);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .milk-slide-title {
+            font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+            margin: 0;
+        }
+
+        .milk-slide-subtitle {
+            color: var(--тихая-молитва);
+            font-size: 1.06rem;
+            line-height: 1.65;
+        }
+
+        .milk-slide-points {
+            margin: 0;
+            padding-left: 1.15rem;
+            display: grid;
+            gap: 10px;
+        }
+
+        .milk-slide-points li {
+            color: var(--слово-истины);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #efe9dc, #e8e0d1);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(47, 79, 79, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: var(--слово-истины);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--священный-пурпур);
+            background: var(--небесное-сияние);
+        }
+
+        .copyright {
+            color: var(--тихая-молитва);
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                width: min(1400px, calc(100% - 32px));
+            }
+
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 20px;
+            }
+
+            .header-actions {
+                justify-content: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 16px;
+            }
+
+            nav a {
+                font-size: 1.12rem;
+                padding: 9px 14px;
+            }
+
+            #hero {
+                padding: 80px 0;
+                min-height: 80vh;
+            }
+
+            #features, #gallery, #schedule, #detailed-features, #milk-presentation, #pilgrimage, #about {
+                padding: 80px 0;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 16px;
+            }
+
+            .card {
+                padding: 28px;
+            }
+
+            .hero-card {
+                padding: 24px;
+            }
+
+            .modal-content {
+                max-width: 95vw;
+                max-height: 85vh;
+            }
+
+            .modal-nav {
+                width: 52px;
+                height: 52px;
+                font-size: 2rem;
+            }
+
+            .modal-prev {
+                left: 10px;
+            }
+
+            .modal-next {
+                right: 10px;
+            }
+
+            .guide-modal,
+            .relics-modal,
+            .spiritual-life-modal,
+            .xram-gallery-modal,
+            .schedule-modal,
+            .monastery-modal {
+                padding: 16px;
+            }
+
+            .guide-dialog {
+                max-height: calc(100vh - 32px);
+                border-radius: 24px;
+            }
+
+            .relics-dialog,
+            .spiritual-life-dialog,
+            .schedule-dialog,
+            .monastery-dialog {
+                max-height: calc(100vh - 32px);
+                border-radius: 24px;
+            }
+
+            .xram-gallery-dialog {
+                max-height: calc(100vh - 32px);
+                border-radius: 24px;
+            }
+
+            .guide-chat {
+                min-height: 280px;
+                padding: 20px;
+            }
+
+            .relics-header,
+            .spiritual-life-header,
+            .schedule-header,
+            .monastery-header {
+                padding: 18px 18px 16px;
+            }
+
+            .xram-gallery-header {
+                padding: 18px 18px 16px;
+            }
+
+            .relics-body,
+            .spiritual-life-body,
+            .schedule-body,
+            .monastery-body {
+                padding: 18px;
+            }
+
+            .xram-gallery-body {
+                padding: 18px;
+            }
+
+            .relics-body p,
+            .spiritual-life-body p,
+            .spiritual-life-body li,
+            .schedule-body p,
+            .monastery-body p,
+            .monastery-body li {
+                font-size: 0.98rem;
+                line-height: 1.66;
+            }
+
+            .xram-gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 14px;
+            }
+
+            .guide-form {
+                grid-template-columns: 1fr 1fr;
+                padding: 18px 20px 14px;
+            }
+
+            .guide-input {
+                grid-column: 1 / -1;
+            }
+
+            .guide-status {
+                padding: 0 20px 20px;
+            }
+
+            .milk-slider-grid {
+                grid-template-columns: 1fr;
+                min-height: 0;
+            }
+
+            .milk-slider-media {
+                max-height: none;
+                border-right: none;
+                border-bottom: 1px solid rgba(221, 214, 200, 0.65);
+            }
+
+            .milk-slider-stage {
+                min-height: 280px;
+            }
+
+            .milk-thumb {
+                flex-basis: 68px;
+                width: 68px;
+                height: 68px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: min(1400px, calc(100% - 20px));
+            }
+
+            .logo-mark {
+                width: 94px;
+                height: 94px;
+                border-radius: 30px;
+            }
+
+            .logo-text strong {
+                font-size: 1rem;
+            }
+
+            .logo-text span {
+                font-size: 0.85rem;
+            }
+
+            .logo-video-popover {
+                left: 0;
+                top: calc(100% + 14px);
+            }
+
+            .logo-video-popover::before {
+                left: 28px;
+            }
+
+            nav a {
+                font-size: 1rem;
+                letter-spacing: 0.04em;
+            }
+
+            .btn {
+                min-height: 48px;
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+
+            .gallery-tabs {
+                gap: 8px;
+            }
+
+            .gallery-tab {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .accordion-header {
+                padding: 20px;
+                font-size: 1rem;
+            }
+
+            .accordion-content.active {
+                padding: 0 20px 20px;
+            }
+
+            .guide-header {
+                padding: 18px 18px 16px;
+            }
+
+            .guide-header-copy span {
+                font-size: 0.92rem;
+            }
+
+            .guide-chat {
+                padding: 18px;
+            }
+
+            .guide-bubble {
+                max-width: 92%;
+                font-size: 0.95rem;
+            }
+
+            .milk-slider-content {
+                padding: 22px 20px 24px;
+            }
+
+            .milk-slide-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a class="logo" href="#hero" aria-label="Перейти к главному экрану">
+                    <span class="logo-mark" aria-hidden="true">
+                        <img src="foto 2/IMG_3836.jpeg" alt="">
+                    </span>
+                    <span class="logo-text logo-video-trigger" tabindex="0" aria-describedby="logoVideoPopover">
+                        <strong>Спасо-Преображенский женский монастырь с. Спас-Купалище.</strong>
+                        <span>место духовного обновления</span>
+                    </span>
+                    <div class="logo-video-popover" id="logoVideoPopover" aria-hidden="true">
+                        <video autoplay muted loop playsinline preload="auto">
+                            <source src="video/DJI_0001.MP4" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                        <p class="logo-video-caption">Панорама Монастыря</p>
+                    </div>
+                </a>
+
+                <nav aria-label="Основное меню">
+                    <ul>
+                        <li><a href="#" id="relicsOpenButton" aria-haspopup="dialog">Святыни</a></li>
+                        <li><a href="#" id="spiritualLifeOpenButton" aria-haspopup="dialog">Духовная жизнь</a></li>
+                        <li><a href="#" id="xramGalleryOpenButton" aria-haspopup="dialog">Галерея</a></li>
+                        <li><a href="#" id="scheduleModalOpenButton" aria-haspopup="dialog">Расписание служб</a></li>
+                        <li><a href="treby-i-pozhertvovaniya.html">Требы и Пожертвования</a></li>
+                        <li><a href="#pilgrimage">Паломничество</a></li>
+                        <li><a href="#" id="monasteryModalOpenButton" aria-haspopup="dialog">О монастыре</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="login-btn" type="button" id="overviewVideoButton">Обзор Монастыря</button>
+                    <button class="btn btn-primary" type="button" id="guideOpenButton">Спросите  Что  Интересует</button>
+                </div>
+            </div>
+
+            <div class="contact-strip" id="contacts">
+                <div class="contact-strip-summary">
+                    <p class="contact-strip-title">Свяжитесь с нами удобным способом</p>
+                    <div class="messengers">
+                        <a href="https://vk.com/monastyrspaskupalishe" target="_blank" rel="noopener noreferrer" class="messenger-icon" aria-label="Написать в VK" id="vk-icon">
+                            <i class="fab fa-vk" aria-hidden="true"></i>
+                            <span class="tooltip">Написать в VK</span>
+                        </a>
+                        <a href="https://max.ru/join/oh7gzTJejFA2Q9qXGZiO0_X0lFR214fSzZL1uS_IFak" target="_blank" rel="noopener noreferrer" class="messenger-icon" aria-label="Перейти в канал MAX">
+                            <span class="max-icon" aria-hidden="true">MAX</span>
+                            <span class="tooltip">Канал в MAX</span>
+                        </a>
+                        <a href="mailto:spaskupal@gmail.com" class="messenger-icon messenger-icon-address" aria-label="Написать на электронную почту">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <span class="tooltip">Тех потдержка сайта</span>
+                        </a>
+                        <a href="mailto:kupalishe@yandex.ru" class="messenger-icon" aria-label="Написать на электронную почту">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <span class="tooltip">Написать на почту</span>
+                        </a>
+                    </div>
+
+                    <div class="contact-actions">
+                        <button class="btn btn-primary" type="button" id="phoneButton" aria-expanded="false" aria-controls="phonePanel">Позвонить</button>
+                        <button class="btn btn-address" type="button" id="addressButton" aria-expanded="false" aria-controls="addressPanel">Наш адрес</button>
+                    </div>
+                </div>
+
+                <div class="contact-panel" id="phonePanel" hidden>
+                    <p class="contact-panel-title">Телефоны для связи</p>
+                    <ul class="contact-panel-list">
+                        <li><a class="contact-panel-link" href="tel:+79607220401"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>+7(960)722-04-01</span></a></li>
+                        <li><a class="contact-panel-link" href="tel:+79036483040"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>+7(903)648-30-40</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="contact-panel" id="addressPanel" hidden>
+                    <p class="contact-panel-title">Адрес монастыря</p>
+                    <p class="contact-panel-address">601366, Владимирская обл., Судогодский р-н, с. Спас-Купалище, ул.Троицкая 4</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="fade-in">
+            <div class="container">
+                <div class="hero-layout">
+                    <div class="hero-content">
+                        <h1>  Спас Купалище  Монастырь:  место тишины, молитвы и духовного обновления</h1>
+                        <p>Погрузитесь в атмосферу благоговения и покоя, посетите богослужения, познакомьтесь с укладом обители и найдите время для молитвы, размышления и внутреннего обновления.</p>
+                        <div class="hero-actions">
+                            <a href="https://yandex.ru/search/?l10n=ru-RU&lr=127100&query_source=alice&text=источник+ванифатия" class="btn btn-primary">Святой источник мученика Вонифатия</a>
+                            <a href="https://yandex.ru/maps/org/kazanskiy_istochnik/26982643374/gallery/?ll=40.860706%2C56.044521&z=11" class="btn btn-secondary">Святой источник в честь Казанской иконы Божией Матери</a>
+                        </div>
+                    </div>
+
+                    <aside class="hero-card" aria-label="Краткая информация">
+                        <h2>Для гостей и паломников</h2>
+                        <ul>
+                            <li><i class="fas fa-church" aria-hidden="true"></i><span>Ежедневные службы и молитвенная жизнь</span></li>
+                            <li><i class="fas fa-user-group" aria-hidden="true"></i><span>Организованные паломнические посещения</span></li>
+                            <li><i class="fas fa-book-open" aria-hidden="true"></i><span>Духовные беседы и знакомство с традицией</span></li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="fade-in">
+            <div class="container">
+                <h2 class="section-title">Духовные возможности</h2>
+                <p class="section-subtitle">Монастырь открыт для тех, кто ищет тишину, участие в богослужении и возможность прикоснуться к живой духовной традиции.</p>
+
+                <div class="features-grid">
+                    <article class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-cross" aria-hidden="true"></i>
+                        </div>
+                        <h3>Духовное наставничество</h3>
+                        <p>Получите духовную поддержку и возможность для содержательной беседы со священником или сестрами обители.</p>
+                    </article>
+
+                    <article class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell" aria-hidden="true"></i>
+                        </div>
+                        <h3>Участие в богослужениях</h3>
+                        <p>Посещайте утренние и вечерние службы, литургии, молебны и праздничные богослужения.</p>
+                    </article>
+
+                    <article class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book-bible" aria-hidden="true"></i>
+                        </div>
+                        <h3>Молитва и чтение</h3>
+                        <p>Проводите время в храме и уединённых уголках монастыря, читая духовную литературу и пребывая в молитве.</p>
+                    </article>
+
+                    <article class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-seedling" aria-hidden="true"></i>
+                        </div>
+                        <h3>Посильная помощь</h3>
+                        <p>При желании гости могут принять участие в простых делах обители и почувствовать ритм монастырской жизни.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="schedule" class="fade-in">
+            <div class="container">
+                <h2 class="section-title">Расписание служб</h2>
+                <p class="section-subtitle">Примерное расписание для паломников и гостей. Перед поездкой лучше уточнить актуальное время служб по контактам монастыря.</p>
+
+                <div class="schedule-grid">
+                    <article class="card schedule-card">
+                        <h3>Будние дни</h3>
+                        <p><strong>06:00</strong> — Утреннее правило</p>
+                        <p><strong>07:00</strong> — Божественная литургия</p>
+                        <p><strong>16:00</strong> — Вседневная служба</p>
+                    </article>
+
+                    <article class="card schedule-card">
+                        <h3>Суббота</h3>
+                        <p><strong>07:00</strong> — Часы и литургия</p>
+                        <p><strong>16:00</strong> — Всенощное бдение</p>
+                        <p><strong>19:30</strong> — Вечернее правило</p>
+                    </article>
+
+                    <article class="card schedule-card">
+                        <h3>Воскресенье и праздники</h3>
+                        <p><strong>07:00</strong> — Утреннее правило</p>
+                        <p><strong>08:00</strong> — Божественная литургия</p>
+                        <p><strong>16:00</strong> — Вседневная служба</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="detailed-features" class="fade-in">
+            <div class="container">
+                <h2 class="section-title">Частые вопросы</h2>
+                <p class="section-subtitle">Несколько ответов для тех, кто планирует посетить обитель впервые.</p>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header" type="button">Можно ли приехать на один день?</button>
+                        <div class="accordion-content">
+                            <p>Да, краткое посещение возможно. Вы можете побывать на службе, посетить храм и спокойно ознакомиться с территорией монастыря.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header" type="button">Нужно ли заранее записываться?</button>
+                        <div class="accordion-content">
+                            <p>Для индивидуального визита запись обычно не требуется, но для группы, экскурсии или размещения лучше связаться заранее.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header" type="button">Можно ли поговорить со священником?</button>
+                        <div class="accordion-content">
+                            <p>Да, такая возможность обычно есть. Лучше уточнить удобное время по контактам, чтобы беседа прошла спокойно и без спешки.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header" type="button">Какие правила поведения в монастыре?</button>
+                        <div class="accordion-content">
+                            <p>В монастыре следует соблюдать тишину, скромность в одежде, уважение к богослужению и монашескому укладу. Фотографирование возможно с разрешения.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header" type="button">Есть ли возможность остановиться на ночь?</button>
+                        <div class="accordion-content">
+                            <p>При наличии мест возможно размещение паломников. Необходимо заранее связаться с монастырём для уточнения условий и бронирования.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="milk-presentation" class="fade-in">
+            <div class="container">
+                <h2 class="section-title">Молочная продукция собственного производства</h2>
+                <p class="section-subtitle">Натуральные традиции и забота о здоровье: презентация монастырской молочной продукции.</p>
+
+                <div class="milk-presentation">
+                    <article class="milk-slider">
+                        <div class="milk-slider-grid">
+                            <div class="milk-slider-media">
+                                <div class="milk-slider-stage">
+                                    <img id="milkSlideImage" class="milk-slide-image" src="" alt="Фотография молочной продукции монастыря" loading="lazy">
+
+                                    <div class="milk-slider-overlay">
+                                        <span class="milk-slide-counter" id="milkSlideCounter">1 / 6</span>
+                                        <button class="milk-nav-btn milk-nav-prev" id="milkPrevButton" type="button" aria-label="Предыдущий слайд">
+                                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                                        </button>
+                                        <button class="milk-nav-btn milk-nav-next" id="milkNextButton" type="button" aria-label="Следующий слайд">
+                                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="milk-slider-progress" aria-hidden="true">
+                                        <span class="milk-slider-progress-bar" id="milkSliderProgress"></span>
+                                    </div>
+                                </div>
+
+                                <div class="milk-slider-thumbs" id="milkSliderThumbs" aria-label="Миниатюры продукции"></div>
+                            </div>
+
+                            <div class="milk-slider-content" id="milkSliderContent">
+                                <p class="milk-slide-kicker" id="milkSlideKicker">Слайд 1 из 6</p>
+                                <h3 class="milk-slide-title" id="milkSlideTitle"></h3>
+                                <p class="milk-slide-subtitle" id="milkSlideSubtitle"></p>
+                                <ul class="milk-slide-points" id="milkSlidePoints"></ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="pilgrimage" class="fade-in">
+            <div class="container">
+                <h2 class="section-title">Паломничество</h2>
+                <p class="section-subtitle">Разные форматы посещения для тех, кто хочет познакомиться с обителью ближе.</p>
+
+                <div class="pilgrimage-grid">
+                    <article class="card pilgrimage-card">
+                        <h3>Однодневное посещение</h3>
+                        <p>Подходит для молитвенного визита, участия в службе и знакомства с монастырём без длительного пребывания.</p>
+                    </article>
+
+                    <article class="card pilgrimage-card">
+                        <h3>Групповая поездка</h3>
+                        <p>Организованный визит для приходов, семейных и паломнических групп с согласованной программой пребывания.</p>
+                    </article>
+
+                    <article class="card pilgrimage-card">
+                        <h3>Трудническая помощь</h3>
+                        <p>По предварительной договорённости возможно участие в посильных делах монастыря и более глубокое знакомство с укладом жизни.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="fade-in">
+            <div class="container">
+                <h2 class="section-title">О монастыре</h2>
+                <p class="section-subtitle">Обитель хранит традиции молитвы, труда и гостеприимства, оставаясь местом покоя и духовной поддержки.</p>
+
+                <div class="about-grid">
+                    <article class="card about-card">
+                        <h3>История и традиция</h3>
+                        <p>Монастырь бережно сохраняет церковную традицию и уклад жизни, основанный на молитве, послушании и поддержке.</p>
+                    </article>
+
+                    <article class="card about-card">
+                        <h3>Тишина и созерцание</h3>
+                        <p>Здесь легко остановиться, отвлечься от суеты и посвятить время внутреннему миру, молитве и благодарности.</p>
+                    </article>
+
+                    <article class="card about-card">
+                        <h3>Гостеприимство</h3>
+                        <p>Гостям и паломникам помогают с информацией о порядке посещения, расписании и доступных форматах пребывания.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="fade-in">
+            <div class="container">
+                <h2 class="section-title">Галерея монастыря</h2>
+                <p class="section-subtitle">Образы, передающие красоту монастырской архитектуры, храмовой тишины и мирного уклада обители.</p>
+
+                <div class="gallery-container">
+                    <div class="gallery-grid" id="galleryGrid">
+                        <!-- Фотографии будут загружены через JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <ul class="footer-links">
+                    <li><a href="#hero">Главная</a></li>
+                    <li><a href="#features">Духовная жизнь</a></li>
+                    <li><a href="#schedule">Расписание</a></li>
+                    <li><a href="#pilgrimage">Паломничество</a></li>
+                    <li><a href="#about">О монастыре</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+                <p class="copyright">© 2026 Мой Монастырь. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal для просмотра фотографий -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <button class="modal-nav modal-prev" id="modalPrev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="modal-nav modal-next" id="modalNext" type="button" aria-label="Следующее фото">›</button>
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <div class="video-modal" id="overviewVideoModal" aria-hidden="true">
+        <div class="video-dialog" role="dialog" aria-modal="true" aria-labelledby="overviewVideoTitle">
+            <button class="video-close" type="button" id="overviewVideoCloseButton" aria-label="Закрыть видео">&times;</button>
+            <video class="video-frame" id="overviewVideoPlayer" controls preload="metadata">
+                <source src="video/начало77.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+        </div>
+    </div>
+
+    <div class="relics-modal" id="relicsModal" aria-hidden="true">
+        <div class="relics-dialog" role="dialog" aria-modal="true" aria-labelledby="relicsTitle">
+            <div class="relics-header">
+                <h2 id="relicsTitle">Святыни</h2>
+                <button class="relics-close" type="button" id="relicsCloseButton" aria-label="Закрыть окно со святынями">&times;</button>
+            </div>
+
+            <div class="relics-body">
+                <p>В храме имеются: Тихвинская икона Божией Матери старинного письма, чтимые иконы Божией Матери «Магаданская» и Казанская; иконы с частицами святых мощей прпп. Иова и Амфилохия Почаевских, свт. Луки Крымского, вмч. Димитрия Солунского; написанные на Афоне иконы «Всецарица», «Отрада или Утешение» и «Пояс Пресвятой Богородицы». Также в храме есть ковчежец с частицами святых мощей.</p>
+                <p>С южной стороны монастыря (около 1 км) находится святой источник в честь мч. Вонифатия с купелью. На севере от монастыря, сразу за оградой расположен Казанский источник также с купелью для купания. Монастырь открыт для посещения с 6-00 до 21-00.</p>
+                <p>Богослужения совершаются каждый день. Утреннее богослужение - с 6-00 до 9-00, в воскресные и праздничные дни - с 7-00 до 10-00. Вечерняя служба - с 16-00 до 19-00, в летнее время - с 17-00 до 20-00.</p>
+                <p>В монастыре работает монастырское кафе, также предоставляются услуги трапезной.</p>
+                <p>Сестрами обители проводятся экскурсии, можно подняться на монастырскую колокольню. Есть отдельно конные прогулки и прогулки с лошадью на повозке, в зимнее время - на санях.</p>
+                <p>Паломники имеют возможность пожить и потрудиться в монастыре во славу Божию.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="schedule-modal" id="scheduleModal" aria-hidden="true">
+        <div class="schedule-dialog" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle">
+            <div class="schedule-header">
+                <h2 id="scheduleTitle">Примерное расписание на неделю. Актуальное расписание во ВКонтакте <a href="https://vk.com/monastyrspaskupalishe" target="_blank" rel="noopener noreferrer">VK</a>.</h2>
+                <button class="schedule-close" type="button" id="scheduleCloseButton" aria-label="Закрыть окно с расписанием">&times;</button>
+            </div>
+
+            <div class="schedule-body">
+                <img src="video/Расписание.png" alt="Примерное расписание на неделю" loading="lazy">
+            </div>
+        </div>
+    </div>
+
+    <div class="monastery-modal" id="monasteryModal" aria-hidden="true">
+        <div class="monastery-dialog" role="dialog" aria-modal="true" aria-labelledby="monasteryTitle">
+            <div class="monastery-header">
+                <h2 id="monasteryTitle">О монастыре</h2>
+                <button class="monastery-close" type="button" id="monasteryCloseButton" aria-label="Закрыть окно о монастыре">&times;</button>
+            </div>
+
+            <div class="monastery-body">
+                <p><strong>Ранние упоминания</strong></p>
+                <p>Название места связано с легендой о царе Иване Грозном. По преданию, во время Казанского похода царь остановился в этих местах, решил искупаться в реке и едва не утонул. В знак чудесного спасения он повелел построить деревянный храм в честь Преображения Господня. Первые письменные сведения о погосте и церкви датируются 1628 годом - в патриарших книгах упоминается «церковь Преображения Господа Бога и Спаса Нашего И. Христа на погосте на Купалищах». Также известно - из летописи, что сюда приезжал на охоту и для отдыха основатель Боголюбского монастыря благоверный великий князь Андрей Боголюбский.</p>
+                <p><strong>История храма и монастыря</strong></p>
+                <ul>
+                    <li>На этом месте сменилось за ветхостью несколько деревянных церквей, пока в XIX веке не был построен каменный собор.</li>
+                    <li>В 1852 году - построен теплый храм.</li>
+                    <li>1869-1881 гг. - построен холодный храм Спасо-Преображенского собора. В храме было пять престолов: в холодном - во имя Преображения Господня, св. блг. князя Александра Невского и свт. Николая Чудотворца. В теплом - во имя св. Троицы и Покрова Пресвятой Богородицы.</li>
+                    <li>После Октябрьского переворота 1917 года Храм был разорен и закрыт.</li>
+                    <li>Храм действовал как приходский и был закрыт в 1946-1947 гг. Кладбище, находившееся рядом с храмом, использовалось всегда.</li>
+                    <li>Датой второго рождения Преображенского храма принято считать 4 ноября 2001 года - день прибытия первых насельниц - монахини Соломонии (Лукович) и с ней еще нескольких сестер, которые начали восстановление святыни.</li>
+                    <li>В июне 2002 г. - архиепископ Владимирский и Суздальский Евлогий дал благословение на создание здесь подворья Свято-Боголюбского женского монастыря.</li>
+                    <li>В июне 2002 года силами и средствами Свято-Боголюбского монастыря был возведен монастырский комплекс с трехэтажным келейным корпусом, представительским домом и хозяйственными постройками, обустроен чудотворный святой источник с надкладезной часовней святого Вонифатия и пристроенной купелью (2006 - 2007 гг.). Закончено восстановление Спасо-Преображенского храма, в котором возобновлены богослужения.</li>
+                    <li>6 апреля 2013 года на настоятельницу подворья монахиню Соломонию был возложен наперсный крест, и подворье получило статус Архиерейского.</li>
+                    <li>С 2016 г настоятельницей подворья храма Преображения Господня является монахиня Руфина (Солоницкая).</li>
+                    <li>20 ноября 2020 г. - решением Священного Синода открыт Спасо-Преображенский женский монастырь села Спас-Купалище.</li>
+                </ul>
+                <p><strong>Настоятельница монастыря (с ноября 2020):</strong></p>
+                <ul>
+                    <li>с 20 ноября 2020 - Антония (Шаховцева).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="spiritual-life-modal" id="spiritualLifeModal" aria-hidden="true">
+        <div class="spiritual-life-dialog" role="dialog" aria-modal="true" aria-labelledby="spiritualLifeTitle">
+            <div class="spiritual-life-header">
+                <h2 id="spiritualLifeTitle">Духовная жизнь</h2>
+                <button class="spiritual-life-close" type="button" id="spiritualLifeCloseButton" aria-label="Закрыть окно о духовной жизни">&times;</button>
+            </div>
+
+            <div class="spiritual-life-body">
+                <p><strong>Будни женского монастыря. Распорядок дня:</strong></p>
+                <p>Типичный день в монастыре строго регламентирован и сочетает молитву, труд и отдых. Примерный распорядок:</p>
+                <p><strong>Раннее утро (около 5:00-6:00):</strong></p>
+                <ul>
+                    <li>подъём;</li>
+                    <li>утреннее келейное правило (молитва, поклоны);</li>
+                    <li>утреня и полунощница в храме.</li>
+                </ul>
+                <p><strong>Утро (7:00-9:00):</strong></p>
+                <ul>
+                    <li>Божественная литургия (по воскресеньям и праздникам);</li>
+                    <li>исповедь (по необходимости);</li>
+                    <li>завтрак в трапезной (с чтением духовных поучений).</li>
+                </ul>
+                <p><strong>День (9:00-13:00) - послушания:</strong></p>
+                <ul>
+                    <li>хозяйственные работы: уборка храма и территории, огород, скотный двор;</li>
+                    <li>богослужебные послушания: пение в хоре, чтение, алтарное служение;</li>
+                    <li>ремесленные мастерские: иконопись, шитьё, вышивка, переплёт;</li>
+                    <li>гостевые послушания: приём паломников, экскурсии;</li>
+                    <li>социальные проекты: помощь приютам, больницам, престарелым.</li>
+                </ul>
+                <p><strong>Обед (13:00-14:00):</strong></p>
+                <ul>
+                    <li>трапеза с духовной беседой или чтением житий святых;</li>
+                    <li>краткий отдых (если позволяет устав).</li>
+                </ul>
+                <p><strong>Вторая половина дня (14:00-18:00) - продолжение послушаний:</strong></p>
+                <ul>
+                    <li>завершение начатых дел;</li>
+                    <li>подготовка к вечернему богослужению;</li>
+                    <li>личные келейные занятия (рукоделие, чтение).</li>
+                </ul>
+                <p><strong>Вечер (18:00-20:00):</strong></p>
+                <ul>
+                    <li>вечерня и повечерие в храме;</li>
+                    <li>ужин в трапезной;</li>
+                    <li>духовная беседа с игуменьей или старицей (по расписанию).</li>
+                </ul>
+                <p><strong>Ночь (20:00-22:00/23:00):</strong></p>
+                <ul>
+                    <li>келейное правило;</li>
+                    <li>свободное время для чтения, размышлений;</li>
+                    <li>отбой (обычно не позднее 23:00, но может быть позже в дни особых служб).</li>
+                </ul>
+                <p><strong>Особенности быта</strong></p>
+                <ul>
+                    <li><strong>Келья</strong> - комната, где монахиня молится, отдыхает и выполняет личные послушания. Живут обычно по 2-4 человека.</li>
+                    <li><strong>Одежда</strong> - монашеское облачение (ряса, апостольник, чётки).</li>
+                    <li><strong>Имущество</strong> - минимум личных вещей; всё необходимое предоставляет монастырь.</li>
+                    <li><strong>Связь с миром</strong> - ограничена: выход за пределы обители только по благословению игуменьи (для лечения, паломничества, встречи с родными).</li>
+                    <li><strong>Развлечения</strong> - исключены: нет телевизора, радио, светской музыки; разрешены только духовные книги и аудиозаписи.</li>
+                    <li><strong>Питание</strong> - простое, постное; мясо не употребляется.</li>
+                </ul>
+                <p><strong>Этапы монашеского пути</strong></p>
+                <ul>
+                    <li><strong>Трудница</strong> - испытательный срок (от года), помощь обители без обязательств.</li>
+                    <li><strong>Послушница</strong> - подготовка к постригу (обычно 3 года), обучение уставу и молитве.</li>
+                    <li><strong>Инокиня</strong> - принятие начального пострига, ношение части облачений.</li>
+                    <li><strong>Монахиня</strong> - полный постриг с обетом послушания, целомудрия и нестяжания.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="xram-gallery-modal" id="xramGalleryModal" aria-hidden="true">
+        <div class="xram-gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="xramGalleryTitle">
+            <div class="xram-gallery-header">
+                <div class="xram-gallery-title-group">
+                    <h2 id="xramGalleryTitle">Галерея храма</h2>
+                    <p>Прокручиваемая подборка всех фотографий из папки <strong>xram</strong>. Нажмите на изображение, чтобы открыть его крупно.</p>
+                </div>
+                <button class="xram-gallery-close" type="button" id="xramGalleryCloseButton" aria-label="Закрыть окно галереи">&times;</button>
+            </div>
+
+            <div class="xram-gallery-body">
+                <div class="xram-gallery-grid" id="xramGalleryGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="guide-modal" id="guideModal" aria-hidden="true">
+        <div class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+            <div class="guide-header">
+                <div class="guide-header-copy">
+                    <h2 id="guideTitle">Гид</h2>
+                </div>
+                <button class="guide-close" type="button" id="guideCloseButton" aria-label="Закрыть окно гида">&times;</button>
+            </div>
+
+            <div class="guide-chat" id="guideChat" aria-live="polite">
+                <div class="guide-message guide-message-bot">
+                    <div class="guide-bubble">Спросите, что интересует. Гид ответит.</div>
+                </div>
+            </div>
+
+            <form class="guide-form" id="guideForm">
+                <button class="guide-voice" type="button" id="guideVoiceButton" aria-label="Задать вопрос голосом">
+                    <i class="fas fa-microphone" aria-hidden="true"></i>
+                </button>
+                <input class="guide-input" type="text" id="guideInput" placeholder="Напишите вопрос" autocomplete="off">
+                <button class="guide-submit" type="submit">Отправить</button>
+            </form>
+
+            <p class="guide-status" id="guideStatus"></p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js"></script>
+    <script>
+        // Все фотографии с категориями
+        const allPhotos = [
+            { src: 'img/IMG_20240805_141137.jpg', category: 'architecture', caption: 'Монастырский храм' },
+            { src: 'img/IMG_20240805_141601.jpg', category: 'architecture', caption: 'Внутренний двор монастыря' },
+            { src: 'img/IMG_20240805_142018.jpg', category: 'nature', caption: 'Территория монастыря' },
+            { src: 'img/IMG_20240805_141113.jpg', category: 'architecture', caption: 'Главный вход в монастырь' },
+            { src: 'img/IMG_20240805_141542.jpg', category: 'architecture', caption: 'Монастырские постройки' },
+            { src: 'img/IMG_20240805_141652.jpg', category: 'interior', caption: 'Внутреннее убранство храма' },
+            { src: 'img/IMG_20240805_141740.jpg', category: 'interior', caption: 'Иконостас' },
+            { src: 'img/IMG_20240805_142445.jpg', category: 'nature', caption: 'Монастырский сад' },
+            { src: 'img/IMG_20240805_142544.jpg', category: 'nature', caption: 'Природа вокруг монастыря' },
+            { src: 'img/IMG_20240805_142845.jpg', category: 'events', caption: 'Монастырская жизнь' },
+            { src: 'img/IMG_20240803_090631.jpg', category: 'architecture', caption: 'Колокольня' },
+            { src: 'img/IMG_20240803_090756.jpg', category: 'architecture', caption: 'Монастырские стены' },
+            { src: 'img/IMG_20240803_091004.jpg', category: 'nature', caption: 'Монастырский двор' },
+            { src: 'img/IMG_20240803_091129.jpg', category: 'interior', caption: 'Храмовые своды' },
+            { src: 'img/IMG_20240803_100226.jpg', category: 'events', caption: 'Богослужение' },
+            { src: 'img/IMG_20240803_103843.jpg', category: 'architecture', caption: 'Архитектурные детали' },
+            { src: 'img/IMG_20240803_104516.jpg', category: 'nature', caption: 'Монастырский парк' },
+            { src: 'img/IMG_20240805_132419.jpg', category: 'events', caption: 'Паломники' },
+            { src: 'img/IMG_20240805_132430.jpg', category: 'events', caption: 'Молитва' },
+            { src: 'img/IMG_20240819_082056.jpg', category: 'nature', caption: 'Утро в монастыре' },
+            { src: 'img/IMG_20240827_181237.jpg', category: 'architecture', caption: 'Вечерний монастырь' },
+            { src: 'img/IMG_20240828_081351.jpg', category: 'nature', caption: 'Рассвет' },
+            { src: 'img/IMG_20240828_084307.jpg', category: 'events', caption: 'Утренняя служба' },
+            { src: 'img/IMG_20240828_084418.jpg', category: 'interior', caption: 'Алтарь' },
+            { src: 'img/IMG_20240830_183228.jpg', category: 'architecture', caption: 'Закат над монастырём' },
+            { src: 'img/IMG_20240830_183233.jpg', category: 'nature', caption: 'Вечерняя природа' },
+            { src: 'img/IMG_20240830_183613.jpg', category: 'architecture', caption: 'Силуэт храма' },
+            { src: 'img/IMG_20240830_185112.jpg', category: 'nature', caption: 'Золотой час' },
+            { src: 'img/IMG_20240912_094942.jpg', category: 'events', caption: 'Праздничная служба' },
+            { src: 'img/IMG_20240912_095137.jpg', category: 'interior', caption: 'Праздничное убранство' },
+            { src: 'img/IMG_20240923_162858_1.jpg', category: 'architecture', caption: 'Осенний монастырь' },
+            { src: 'img/IMG_20240923_162947.jpg', category: 'nature', caption: 'Осенние краски' },
+            { src: 'img/IMG_20240923_163015_1.jpg', category: 'nature', caption: 'Листопад' },
+            { src: 'img/IMG_20240923_184444.jpg', category: 'architecture', caption: 'Вечерние огни' },
+            { src: 'img/IMG_20240924_100405.jpg', category: 'events', caption: 'Воскресная служба' },
+            { src: 'img/IMG_20240924_100717.jpg', category: 'interior', caption: 'Молящиеся' },
+            { src: 'img/IMG_20240924_102552.jpg', category: 'events', caption: 'Крестный ход' },
+            { src: 'img/IMG_20240924_102827.jpg', category: 'events', caption: 'Праздничное шествие' },
+            { src: 'img/IMG_20240926_185300.jpg', category: 'architecture', caption: 'Ночной монастырь' },
+            { src: 'img/IMG_20240927_094047.jpg', category: 'nature', caption: 'Утренний туман' },
+            { src: 'img/IMG_20240927_144302.jpg', category: 'architecture', caption: 'Дневной свет' },
+            { src: 'img/IMG_20241001_103341.jpg', category: 'events', caption: 'Октябрьские службы' },
+            { src: 'img/IMG_20241001_111429.jpg', category: 'interior', caption: 'Храмовые росписи' },
+            { src: 'img/IMG_20241001_150739.jpg', category: 'nature', caption: 'Осенний сад' },
+            { src: 'img/IMG_20241001_150755.jpg', category: 'nature', caption: 'Золотая осень' },
+            { src: 'img/IMG_20241001_153711.jpg', category: 'architecture', caption: 'Осенние тени' },
+            { src: 'img/IMG_20241001_154436.jpg', category: 'nature', caption: 'Природная красота' },
+            { src: 'img/IMG_20241009_073922.jpg', category: 'nature', caption: 'Раннее утро' },
+            { src: 'img/IMG_20241021_100205_1.jpg', category: 'events', caption: 'Праздничная литургия' },
+            { src: 'img/IMG_20241021_100900.jpg', category: 'interior', caption: 'Святые образы' },
+            { src: 'img/IMG_20241021_110819.jpg', category: 'events', caption: 'Благословение' },
+            { src: 'img/IMG_20241219_085911.jpg', category: 'nature', caption: 'Зимний монастырь' },
+            { src: 'img/IMG_20250103_143838.jpg', category: 'architecture', caption: 'Новогодний монастырь' },
+            { src: 'img/IMG_20250222_092906.jpg', category: 'nature', caption: 'Февральский снег' },
+            { src: 'img/IMG_20250225_155132.jpg', category: 'architecture', caption: 'Зимние постройки' },
+            { src: 'img/IMG_20250301_125039.jpg', category: 'nature', caption: 'Весенние проталины' },
+            { src: 'img/IMG_20250301_130525.jpg', category: 'architecture', caption: 'Март в монастыре' },
+            { src: 'img/IMG_20250301_131043.jpg', category: 'nature', caption: 'Первые цветы' },
+            { src: 'img/IMG_20250301_131443.jpg', category: 'events', caption: 'Весенние службы' },
+            { src: 'img/IMG_20250302_111146.jpg', category: 'interior', caption: 'Весеннее убранство' },
+            { src: 'img/IMG_20250316_162812.jpg', category: 'architecture', caption: 'Мартовский день' },
+            { src: 'img/IMG_20250325_105722.jpg', category: 'events', caption: 'Благовещение' },
+            { src: 'img/IMG_20250325_111959.jpg', category: 'interior', caption: 'Праздничные иконы' },
+            { src: 'img/IMG_20250325_130358.jpg', category: 'nature', caption: 'Весенний сад' },
+            { src: 'img/IMG_20250325_134050.jpg', category: 'architecture', caption: 'Солнечный день' },
+            { src: 'img/IMG_20250412_183301.jpg', category: 'events', caption: 'Пасхальные приготовления' },
+            { src: 'img/IMG_20250412_183544.jpg', category: 'interior', caption: 'Пасхальное убранство' },
+            { src: 'img/IMG_20250412_183931.jpg', category: 'events', caption: 'Светлая седмица' },
+            { src: 'img/IMG_20250418_182857.jpg', category: 'nature', caption: 'Апрельский вечер' },
+            { src: 'img/IMG_20250418_183450.jpg', category: 'architecture', caption: 'Весенние краски' },
+            { src: 'img/IMG_20250418_191435.jpg', category: 'nature', caption: 'Цветущий сад' },
+            { src: 'img/IMG_20250418_191447.jpg', category: 'nature', caption: 'Весенние цветы' },
+            { src: 'img/IMG_20250419_130747.jpg', category: 'architecture', caption: 'Полдень в монастыре' },
+            { src: 'img/IMG_20250420_001023.jpg', category: 'nature', caption: 'Ночная тишина' },
+            { src: 'img/IMG_20250420_023111.jpg', category: 'architecture', caption: 'Звёздная ночь' },
+            { src: 'img/IMG_20250422_183104.jpg', category: 'events', caption: 'Вечерняя служба' },
+            { src: 'img/IMG_20250424_150409.jpg', category: 'nature', caption: 'Майские дни' },
+            { src: 'img/IMG_20250424_165440.jpg', category: 'architecture', caption: 'Послеобеденное солнце' },
+            { src: 'img/IMG_20250502_133238.jpg', category: 'events', caption: 'Майские праздники' },
+            { src: 'img/IMG_20250504_113404.jpg', category: 'nature', caption: 'Весенняя зелень' },
+            { src: 'img/IMG_20250509_144541.jpg', category: 'events', caption: 'День Победы' },
+            { src: 'img/IMG_20250509_144614.jpg', category: 'interior', caption: 'Памятные службы' },
+            { src: 'img/IMG_20250517_101833.jpg', category: 'nature', caption: 'Майское утро' },
+            { src: 'img/IMG_20250517_103146.jpg', category: 'architecture', caption: 'Солнечные лучи' },
+            { src: 'img/IMG_20250517_103457.jpg', category: 'nature', caption: 'Цветущие деревья' },
+            { src: 'img/IMG_20250517_171639.jpg', category: 'architecture', caption: 'Вечерний свет' },
+            { src: 'img/IMG_20250517_194415.jpg', category: 'nature', caption: 'Закат в мае' },
+            { src: 'img/IMG_20250522_072017.jpg', category: 'nature', caption: 'Утренняя роса' },
+            { src: 'img/IMG_20250529_173124.jpg', category: 'architecture', caption: 'Конец мая' },
+            { src: 'img/IMG_20250609_204511.jpg', category: 'nature', caption: 'Июньский вечер' },
+            { src: 'img/IMG_20250623_123251.jpg', category: 'events', caption: 'Летние службы' },
+            { src: 'img/IMG_20250627_171141.jpg', category: 'nature', caption: 'Летний сад' },
+            { src: 'img/IMG_20250805_102738_1.jpg', category: 'events', caption: 'Преображение' },
+            { src: 'img/IMG_20250805_103405.jpg', category: 'interior', caption: 'Праздничная служба' },
+            { src: 'img/IMG_20250827_174947.jpg', category: 'architecture', caption: 'Августовский вечер' },
+            { src: 'img/IMG_20250827_175142.jpg', category: 'nature', caption: 'Летние краски' },
+            { src: 'img/IMG_20250927_075627.jpg', category: 'nature', caption: 'Сентябрьское утро' },
+            { src: 'img/IMG_20251009_114238.jpg', category: 'events', caption: 'Осенние праздники' },
+            { src: 'img/IMG_20251014_091022.jpg', category: 'architecture', caption: 'Покровский день' },
+            { src: 'img/IMG_20251104_081312.jpg', category: 'nature', caption: 'Ноябрьский туман' },
+            { src: 'img/IMG_20251113_133047.jpg', category: 'interior', caption: 'Осеннее убранство' },
+            { src: 'img/IMG_20251230_094242.jpg', category: 'architecture', caption: 'Предновогодье' },
+            { src: 'img/IMG_20260105_202243.jpg', category: 'events', caption: 'Рождественские службы' },
+            { src: 'img/IMG_20260105_211550.jpg', category: 'interior', caption: 'Рождественское убранство' },
+            { src: 'img/IMG_20260108_123630.jpg', category: 'nature', caption: 'Январский день' },
+            { src: 'img/IMG_20260125_130516.jpg', category: 'architecture', caption: 'Зимний полдень' },
+            { src: 'img/IMG_20260125_130856.jpg', category: 'nature', caption: 'Снежный покров' },
+            { src: 'img/IMG_20260304_092021.jpg', category: 'nature', caption: 'Мартовское утро' }
+        ];
+
+        let currentPhotos = [];
+        let currentCategory = 'all';
+        let photosPerPage = allPhotos.length;
+        let currentPage = 0;
+        let currentModalIndex = 0;
+        const xramPhotoFiles = [
+            'Храм1.jpg',
+            'Храм2.jpg',
+            'Храм3.jpg',
+            'Храм4.jpg',
+            'Храм5.jpg',
+            'Храм6.jpg',
+            'Храм12.jpg',
+            'Храм13.jpg',
+            'Храм14.jpg',
+            'Храм15.JPG',
+            'Храм16.JPG',
+            'Храм17.JPG',
+            'Храм18.JPG',
+            'Храм19.JPG',
+            'Храм20.JPG',
+            'Храм21.JPG',
+            'Храм22.jpg',
+            'Храм23.jpg',
+            'Храм24.jpg',
+            'Храм25.jpg',
+            'Храм26.jpeg',
+            'Храм27.jpg',
+            'Храм28.jpg',
+            'Храм29.jpg',
+            'Храм30.jpg',
+            'Храм31.jpeg',
+            'Храм32.jpg',
+            'Храм33.jpeg',
+            'Храм34.jpg',
+            'Храм35.jpg',
+            'Храм36.jpg',
+            'Храм37.jpeg',
+            'Храм38.jpg',
+            'Храм39.jpeg',
+            'Храм40.jpg',
+            'Храм41.JPG',
+            'Храм42.JPG',
+            'Храм43.JPG',
+            'Храм44.JPG',
+            'Храм45.JPG',
+            'Храм46.JPG',
+            'Храм47.jpg',
+            'Храм48.jpg',
+            'Храм49.JPG',
+            'Храм50.jpeg',
+            'Храм51.jpeg',
+            'Храм52.jpeg',
+            'Храм53.JPG',
+            'Храм54.JPG',
+            'Храм55.jpg',
+            'Храм56.jpeg',
+            'Храм57.jpeg',
+            'Храм58.jpeg',
+            'Храм59.JPG',
+            'Храм60.jpeg',
+            'Храм61.jpeg',
+            'Храм62.jpeg',
+            'Храм63.jpeg',
+            'Храм64.jpeg',
+            'Храм65.jpeg',
+            'Храм66.jpeg',
+            'Храм67.jpeg',
+            'Храм68.jpeg',
+            'Храм69.jpeg',
+            'Храм70.jpeg',
+            'Храм71.jpeg',
+            'Храм73.jpg',
+            'Храм74.jpg',
+            'Храм75.jpg',
+            'Храм76.jpg',
+            'Храм77.jpg'
+        ];
+        const xramPhotos = xramPhotoFiles.map((fileName, index) => ({
+            src: `xram/${fileName}`,
+            caption: `Галерея храма ${index + 1}`
+        }));
+        const heicPreviewCache = new Map();
+
+        // Элементы DOM
+        const galleryGrid = document.getElementById('galleryGrid');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const galleryTabs = document.querySelectorAll('.gallery-tab');
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalClose = document.getElementById('modalClose');
+        const modalPrev = document.getElementById('modalPrev');
+        const modalNext = document.getElementById('modalNext');
+        const phoneButton = document.getElementById('phoneButton');
+        const phonePanel = document.getElementById('phonePanel');
+        const addressButton = document.getElementById('addressButton');
+        const addressPanel = document.getElementById('addressPanel');
+        const overviewVideoButton = document.getElementById('overviewVideoButton');
+        const overviewVideoModal = document.getElementById('overviewVideoModal');
+        const overviewVideoCloseButton = document.getElementById('overviewVideoCloseButton');
+        const overviewVideoPlayer = document.getElementById('overviewVideoPlayer');
+        const relicsOpenButton = document.getElementById('relicsOpenButton');
+        const relicsModal = document.getElementById('relicsModal');
+        const relicsCloseButton = document.getElementById('relicsCloseButton');
+        const scheduleModalOpenButton = document.getElementById('scheduleModalOpenButton');
+        const scheduleModal = document.getElementById('scheduleModal');
+        const scheduleCloseButton = document.getElementById('scheduleCloseButton');
+        const monasteryModalOpenButton = document.getElementById('monasteryModalOpenButton');
+        const monasteryModal = document.getElementById('monasteryModal');
+        const monasteryCloseButton = document.getElementById('monasteryCloseButton');
+        const spiritualLifeOpenButton = document.getElementById('spiritualLifeOpenButton');
+        const spiritualLifeModal = document.getElementById('spiritualLifeModal');
+        const spiritualLifeCloseButton = document.getElementById('spiritualLifeCloseButton');
+        const xramGalleryOpenButton = document.getElementById('xramGalleryOpenButton');
+        const xramGalleryModal = document.getElementById('xramGalleryModal');
+        const xramGalleryCloseButton = document.getElementById('xramGalleryCloseButton');
+        const xramGalleryGrid = document.getElementById('xramGalleryGrid');
+        const guideOpenButton = document.getElementById('guideOpenButton');
+        const guideModal = document.getElementById('guideModal');
+        const guideCloseButton = document.getElementById('guideCloseButton');
+        const guideChat = document.getElementById('guideChat');
+        const guideForm = document.getElementById('guideForm');
+        const guideInput = document.getElementById('guideInput');
+        const guideVoiceButton = document.getElementById('guideVoiceButton');
+        const guideStatus = document.getElementById('guideStatus');
+        const milkSlideImage = document.getElementById('milkSlideImage');
+        const milkSlideKicker = document.getElementById('milkSlideKicker');
+        const milkSlideTitle = document.getElementById('milkSlideTitle');
+        const milkSlideSubtitle = document.getElementById('milkSlideSubtitle');
+        const milkSlidePoints = document.getElementById('milkSlidePoints');
+        const milkSlideCounter = document.getElementById('milkSlideCounter');
+        const milkSliderProgress = document.getElementById('milkSliderProgress');
+        const milkSliderContent = document.getElementById('milkSliderContent');
+        const milkPrevButton = document.getElementById('milkPrevButton');
+        const milkNextButton = document.getElementById('milkNextButton');
+        const milkSliderThumbs = document.getElementById('milkSliderThumbs');
+        const guideAnswer = 'Здравствуйте здесь всегда один ответ - Приезжайте и поймете и разберетесь в Жизни в ситуации , Живое общение не заменит ни телефон ни тем более бот.';
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const milkSlides = [
+            {
+                title: 'Молочная продукция собственного производства',
+                subtitle: 'Натуральные традиции и забота о здоровье',
+                image: 'наш продукт 1_v1.jpg',
+                points: [
+                    'Монастырские сыры и молочные продукты из цельного молока собственного хозяйства.',
+                    'Каждая партия готовится с вниманием к качеству, вкусу и пользе.'
+                ]
+            },
+            {
+                title: 'Философия производства',
+                subtitle: 'Мы создаём продукты как часть служения людям.',
+                image: 'наш продукт 2_v1.jpg',
+                points: [
+                    'Натуральность: используем только цельное молоко от собственных коров.',
+                    'Традиции: рецепты и технологии проверены временем и передаются из поколения в поколение.',
+                    'Экологичность: пастбища и корма под строгим контролем, без ГМО и искусственных добавок.',
+                    'Духовная составляющая: труд и производство освящены молитвой.'
+                ]
+            },
+            {
+                title: 'Что мы производим',
+                subtitle: 'В ассортименте — сыры разной степени зрелости и мягкие кисломолочные продукты.',
+                image: 'наш продукт 3_v1.jpg',
+                points: [
+                    'Полутвёрдые сыры с насыщенным сливочным вкусом и аккуратной выдержкой.',
+                    'Твёрдые сыры с благородной корочкой и длительным созреванием.',
+                    'Мягкие сыры, творог и сметана по традиционным рецептам.',
+                    'Сыры с добавками (пажитник, травы) для ценителей особых вкусов.'
+                ]
+            },
+            {
+                title: 'От пастбища до вашего стола',
+                subtitle: 'Технология производства',
+                image: 'наш продукт 4_v1.jpg',
+                points: [
+                    'Сбор молока: коровы пасутся на чистых лугах, переработка в день дойки.',
+                    'Закваска: используем живые молочнокислые культуры.',
+                    'Формовка и прессование: сыры формируются вручную.',
+                    'Созревание: выдержка в камерах с контролем влажности и температуры.',
+                    'Контроль качества: каждая партия проходит внутреннюю проверку.'
+                ]
+            },
+            {
+                title: 'Почему выбирают нашу продукцию',
+                subtitle: 'Преимущества монастырских сыров',
+                image: 'наш продукт 5_v1.jpg',
+                points: [
+                    'Без консервантов — короткий срок хранения как гарантия свежести.',
+                    'Уникальный вкус благодаря живой закваске и бережной выдержке.',
+                    'Польза: высокое содержание белка и кальция в легкоусвояемой форме.',
+                    'Этичность: покупка поддерживает социальный проект женского монастыря.',
+                    'Ограниченная партия: мы не гонимся за объёмами, делаем с любовью.'
+                ]
+            },
+            {
+                title: 'Как попробовать наши продукты',
+                subtitle: 'Где приобрести?',
+                image: 'наш продукт 6_v1.jpg',
+                points: [
+                    'В монастырской лавке на территории обители.',
+                    'Подробности по наличию лучше уточнять перед визитом по контактам монастыря.'
+                ]
+            }
+        ];
+        let currentMilkSlide = 0;
+        let isMilkSlideAnimating = false;
+        let guideRecognition = null;
+        let isGuideRecording = false;
+
+        function isHeicFile(path) {
+            return /\.heic$/i.test(path);
+        }
+
+        async function getDisplayablePhotoSrc(photo) {
+            if (!photo || !photo.src) {
+                return '';
+            }
+
+            if (!isHeicFile(photo.src)) {
+                return photo.src;
+            }
+
+            if (heicPreviewCache.has(photo.src)) {
+                return heicPreviewCache.get(photo.src);
+            }
+
+            if (typeof heic2any !== 'function') {
+                return photo.src;
+            }
+            try {
+                const response = await fetch(photo.src);
+                if (!response.ok) {
+                    return photo.src;
+                }
+
+                const blob = await response.blob();
+                const converted = await heic2any({
+                    blob,
+                    toType: 'image/jpeg',
+                    quality: 0.92
+                });
+                const convertedBlob = Array.isArray(converted) ? converted[0] : converted;
+                const objectUrl = URL.createObjectURL(convertedBlob);
+                heicPreviewCache.set(photo.src, objectUrl);
+                return objectUrl;
+            } catch (error) {
+                console.warn('Не удалось подготовить изображение:', photo.src, error);
+                return photo.src;
+            }
+        }
+
+        // Инициализация галереи
+        function initGallery() {
+            filterPhotos('all');
+        }
+
+        function getMilkImagePath(imageName) {
+            return encodeURI(`milk/${imageName}`);
+        }
+
+        function setMilkImageSrc(imageElement, imageName) {
+            if (!imageElement) {
+                return;
+            }
+
+            imageElement.src = getMilkImagePath(imageName);
+            imageElement.onerror = () => {
+                imageElement.onerror = null;
+                imageElement.src = encodeURI(`Milk/${imageName}`);
+            };
+        }
+
+        function updateMilkThumbs() {
+            if (!milkSliderThumbs) {
+                return;
+            }
+
+            const thumbs = milkSliderThumbs.querySelectorAll('.milk-thumb');
+            thumbs.forEach((thumb, index) => {
+                const isActive = index === currentMilkSlide;
+                thumb.classList.toggle('active', isActive);
+                thumb.setAttribute('aria-current', isActive ? 'true' : 'false');
+            });
+
+            const activeThumb = thumbs[currentMilkSlide];
+            if (activeThumb) {
+                activeThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        function updateMilkProgress() {
+            if (!milkSliderProgress || !milkSlides.length) {
+                return;
+            }
+
+            milkSliderProgress.style.width = `${((currentMilkSlide + 1) / milkSlides.length) * 100}%`;
+        }
+
+        function applyMilkSlideContent(slide, index) {
+            if (!milkSlideKicker || !milkSlideTitle || !milkSlideSubtitle || !milkSlidePoints) {
+                return;
+            }
+
+            if (milkSlideCounter) {
+                milkSlideCounter.textContent = `${index + 1} / ${milkSlides.length}`;
+            }
+
+            milkSlideKicker.textContent = `Слайд ${index + 1} из ${milkSlides.length}`;
+            milkSlideTitle.textContent = slide.title;
+            milkSlideSubtitle.textContent = slide.subtitle || '';
+            setMilkImageSrc(milkSlideImage, slide.image);
+            milkSlideImage.alt = slide.title;
+
+            milkSlidePoints.innerHTML = '';
+            slide.points.forEach((point) => {
+                const item = document.createElement('li');
+                item.textContent = point;
+                milkSlidePoints.appendChild(item);
+            });
+
+            updateMilkThumbs();
+            updateMilkProgress();
+        }
+
+        function renderMilkSlide(index) {
+            if (!milkSlideImage || !milkSlides.length || isMilkSlideAnimating) {
+                return;
+            }
+
+            const nextIndex = (index + milkSlides.length) % milkSlides.length;
+            if (nextIndex === currentMilkSlide) {
+                return;
+            }
+
+            isMilkSlideAnimating = true;
+            milkSlideImage.classList.add('is-changing');
+            if (milkSliderContent) {
+                milkSliderContent.classList.add('is-changing');
+            }
+
+            window.setTimeout(() => {
+                currentMilkSlide = nextIndex;
+                applyMilkSlideContent(milkSlides[currentMilkSlide], currentMilkSlide);
+
+                requestAnimationFrame(() => {
+                    milkSlideImage.classList.remove('is-changing');
+                    if (milkSliderContent) {
+                        milkSliderContent.classList.remove('is-changing');
+                    }
+                    isMilkSlideAnimating = false;
+                });
+            }, 180);
+        }
+
+        function initMilkSlider() {
+            if (!milkSliderThumbs || !milkPrevButton || !milkNextButton || !milkSlides.length) {
+                return;
+            }
+
+            milkSliderThumbs.innerHTML = '';
+            milkSlides.forEach((slide, index) => {
+                const thumb = document.createElement('button');
+                thumb.type = 'button';
+                thumb.className = 'milk-thumb';
+                thumb.setAttribute('aria-label', `Показать слайд ${index + 1}: ${slide.title}`);
+
+                const thumbImage = document.createElement('img');
+                thumbImage.alt = slide.title;
+                thumbImage.loading = 'lazy';
+                setMilkImageSrc(thumbImage, slide.image);
+
+                thumb.appendChild(thumbImage);
+                thumb.addEventListener('click', () => renderMilkSlide(index));
+                milkSliderThumbs.appendChild(thumb);
+            });
+
+            milkPrevButton.addEventListener('click', () => renderMilkSlide(currentMilkSlide - 1));
+            milkNextButton.addEventListener('click', () => renderMilkSlide(currentMilkSlide + 1));
+
+            currentMilkSlide = 0;
+            applyMilkSlideContent(milkSlides[0], 0);
+        }
+
+        // Фильтрация фотографий по категории
+        function filterPhotos(category) {
+            currentCategory = category;
+            currentPage = 0;
+            
+            if (category === 'all') {
+                currentPhotos = [...allPhotos];
+            } else {
+                currentPhotos = allPhotos.filter(photo => photo.category === category);
+            }
+            
+            galleryGrid.innerHTML = '';
+            loadPhotos();
+        }
+
+        // Загрузка фотографий
+        async function loadPhotos() {
+            const startIndex = currentPage * photosPerPage;
+            const endIndex = startIndex + photosPerPage;
+            const photosToShow = currentPhotos.slice(startIndex, endIndex);
+
+            for (const [index, photo] of photosToShow.entries()) {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                const image = document.createElement('img');
+                image.alt = photo.caption;
+                image.loading = 'lazy';
+                image.src = await getDisplayablePhotoSrc(photo);
+                image.onerror = () => {
+                    image.src = photo.src;
+                };
+
+                galleryItem.appendChild(image);
+
+                galleryItem.addEventListener('click', () => {
+                    openModal(startIndex + index);
+                });
+
+                galleryGrid.appendChild(galleryItem);
+            }
+
+            currentPage++;
+
+            // Проверяем, есть ли ещё фотографии для загрузки
+            if (loadMoreBtn) {
+                if (endIndex >= currentPhotos.length) {
+                    loadMoreBtn.style.display = 'none';
+                } else {
+                    loadMoreBtn.style.display = 'block';
+                }
+            }
+        }
+
+        // Открытие модального окна
+        async function openModal(index) {
+            currentModalIndex = index;
+            const photo = currentPhotos[index];
+            modalImage.src = await getDisplayablePhotoSrc(photo);
+            modalImage.alt = photo.caption;
+            modal.classList.add('active');
+            syncBodyScrollLock();
+        }
+
+        // Закрытие модального окна
+        function closeModal() {
+            modal.classList.remove('active');
+            syncBodyScrollLock();
+        }
+
+        function syncBodyScrollLock() {
+            const isImageModalOpen = modal && modal.classList.contains('active');
+            const isGuideModalOpen = guideModal && guideModal.classList.contains('active');
+            const isOverviewVideoOpen = overviewVideoModal && overviewVideoModal.classList.contains('active');
+            const isRelicsModalOpen = relicsModal && relicsModal.classList.contains('active');
+            const isScheduleModalOpen = scheduleModal && scheduleModal.classList.contains('active');
+            const isMonasteryModalOpen = monasteryModal && monasteryModal.classList.contains('active');
+            const isSpiritualLifeModalOpen = spiritualLifeModal && spiritualLifeModal.classList.contains('active');
+            const isXramGalleryModalOpen = xramGalleryModal && xramGalleryModal.classList.contains('active');
+
+            document.body.style.overflow = isImageModalOpen || isGuideModalOpen || isOverviewVideoOpen || isRelicsModalOpen || isScheduleModalOpen || isMonasteryModalOpen || isSpiritualLifeModalOpen || isXramGalleryModalOpen ? 'hidden' : '';
+        }
+
+        function openOverviewVideoModal() {
+            if (!overviewVideoModal || !overviewVideoPlayer) {
+                return;
+            }
+
+            overviewVideoModal.classList.add('active');
+            overviewVideoModal.setAttribute('aria-hidden', 'false');
+            overviewVideoPlayer.currentTime = 0;
+            const playPromise = overviewVideoPlayer.play();
+
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {});
+            }
+
+            syncBodyScrollLock();
+        }
+
+        function closeOverviewVideoModal() {
+            if (!overviewVideoModal || !overviewVideoPlayer) {
+                return;
+            }
+
+            overviewVideoModal.classList.remove('active');
+            overviewVideoModal.setAttribute('aria-hidden', 'true');
+            overviewVideoPlayer.pause();
+            overviewVideoPlayer.currentTime = 0;
+            syncBodyScrollLock();
+        }
+
+        function openRelicsModal() {
+            if (!relicsModal) {
+                return;
+            }
+
+            relicsModal.classList.add('active');
+            relicsModal.setAttribute('aria-hidden', 'false');
+            syncBodyScrollLock();
+        }
+
+        function closeRelicsModal() {
+            if (!relicsModal) {
+                return;
+            }
+
+            relicsModal.classList.remove('active');
+            relicsModal.setAttribute('aria-hidden', 'true');
+            syncBodyScrollLock();
+        }
+
+        function openScheduleModal() {
+            if (!scheduleModal) {
+                return;
+            }
+
+            scheduleModal.classList.add('active');
+            scheduleModal.setAttribute('aria-hidden', 'false');
+            syncBodyScrollLock();
+        }
+
+        function closeScheduleModal() {
+            if (!scheduleModal) {
+                return;
+            }
+
+            scheduleModal.classList.remove('active');
+            scheduleModal.setAttribute('aria-hidden', 'true');
+            syncBodyScrollLock();
+        }
+
+        function openMonasteryModal() {
+            if (!monasteryModal) {
+                return;
+            }
+
+            monasteryModal.classList.add('active');
+            monasteryModal.setAttribute('aria-hidden', 'false');
+            syncBodyScrollLock();
+        }
+
+        function closeMonasteryModal() {
+            if (!monasteryModal) {
+                return;
+            }
+
+            monasteryModal.classList.remove('active');
+            monasteryModal.setAttribute('aria-hidden', 'true');
+            syncBodyScrollLock();
+        }
+
+        function openSpiritualLifeModal() {
+            if (!spiritualLifeModal) {
+                return;
+            }
+
+            spiritualLifeModal.classList.add('active');
+            spiritualLifeModal.setAttribute('aria-hidden', 'false');
+            syncBodyScrollLock();
+        }
+
+        function closeSpiritualLifeModal() {
+            if (!spiritualLifeModal) {
+                return;
+            }
+
+            spiritualLifeModal.classList.remove('active');
+            spiritualLifeModal.setAttribute('aria-hidden', 'true');
+            syncBodyScrollLock();
+        }
+
+        async function renderXramGallery() {
+            if (!xramGalleryGrid) {
+                return;
+            }
+
+            xramGalleryGrid.innerHTML = '';
+
+            for (const [index, photo] of xramPhotos.entries()) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'xram-gallery-item';
+                button.setAttribute('aria-label', `Открыть изображение ${index + 1}`);
+                const image = document.createElement('img');
+                image.alt = photo.caption;
+                image.loading = 'lazy';
+                image.src = await getDisplayablePhotoSrc(photo);
+                button.appendChild(image);
+                button.addEventListener('click', () => {
+                    currentPhotos = xramPhotos;
+                    openModal(index);
+                });
+                xramGalleryGrid.appendChild(button);
+            }
+        }
+
+        async function openXramGalleryModal() {
+            if (!xramGalleryModal) {
+                return;
+            }
+
+            if (xramGalleryGrid && !xramGalleryGrid.childElementCount) {
+                await renderXramGallery();
+            }
+
+            xramGalleryModal.classList.add('active');
+            xramGalleryModal.setAttribute('aria-hidden', 'false');
+            syncBodyScrollLock();
+        }
+
+        function closeXramGalleryModal() {
+            if (!xramGalleryModal) {
+                return;
+            }
+
+            xramGalleryModal.classList.remove('active');
+            xramGalleryModal.setAttribute('aria-hidden', 'true');
+            syncBodyScrollLock();
+        }
+
+        function hideContactPanel(button, panel) {
+            if (!button || !panel) {
+                return;
+            }
+
+            panel.classList.remove('visible');
+            button.setAttribute('aria-expanded', 'false');
+            window.setTimeout(() => {
+                if (!panel.classList.contains('visible')) {
+                    panel.hidden = true;
+                }
+            }, 280);
+        }
+
+        function showContactPanel(button, panel) {
+            if (!button || !panel) {
+                return;
+            }
+
+            panel.hidden = false;
+            window.requestAnimationFrame(() => {
+                panel.classList.add('visible');
+            });
+            button.setAttribute('aria-expanded', 'true');
+        }
+
+        function toggleContactPanel(activeButton, activePanel, inactiveButton, inactivePanel) {
+            if (!activeButton || !activePanel) {
+                return;
+            }
+
+            const isOpen = activePanel.classList.contains('visible');
+
+            if (inactiveButton && inactivePanel) {
+                hideContactPanel(inactiveButton, inactivePanel);
+            }
+
+            if (isOpen) {
+                hideContactPanel(activeButton, activePanel);
+                return;
+            }
+
+            showContactPanel(activeButton, activePanel);
+        }
+
+        function togglePhoneContacts() {
+            toggleContactPanel(phoneButton, phonePanel, addressButton, addressPanel);
+        }
+
+        function toggleMonasteryAddress() {
+            toggleContactPanel(addressButton, addressPanel, phoneButton, phonePanel);
+        }
+
+        function appendGuideMessage(text, type) {
+            if (!guideChat) {
+                return;
+            }
+
+            const message = document.createElement('div');
+            message.className = `guide-message guide-message-${type}`;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'guide-bubble';
+            bubble.textContent = text;
+
+            message.appendChild(bubble);
+            guideChat.appendChild(message);
+            guideChat.scrollTop = guideChat.scrollHeight;
+        }
+
+        function submitGuideQuestion(questionText) {
+            const normalizedQuestion = questionText.trim();
+
+            if (!normalizedQuestion) {
+                return;
+            }
+
+            appendGuideMessage(normalizedQuestion, 'user');
+            appendGuideMessage(guideAnswer, 'bot');
+            guideInput.value = '';
+            guideStatus.textContent = 'Гид принял решение и отвечает одинаково на любой голосовой или письменный вопрос.';
+        }
+
+        function openGuideModal() {
+            if (!guideModal) {
+                return;
+            }
+
+            guideModal.classList.add('active');
+            guideModal.setAttribute('aria-hidden', 'false');
+            syncBodyScrollLock();
+
+            if (guideInput) {
+                window.setTimeout(() => {
+                    guideInput.focus();
+                }, 50);
+            }
+        }
+
+        function closeGuideModal() {
+            if (!guideModal) {
+                return;
+            }
+
+            guideModal.classList.remove('active');
+            guideModal.setAttribute('aria-hidden', 'true');
+
+            if (guideRecognition && isGuideRecording) {
+                guideRecognition.stop();
+            }
+
+            isGuideRecording = false;
+
+            if (guideVoiceButton) {
+                guideVoiceButton.classList.remove('recording');
+            }
+
+            if (guideStatus) {
+                guideStatus.textContent = '';
+            }
+
+            syncBodyScrollLock();
+        }
+
+        function setupGuideVoiceInput() {
+            if (!guideVoiceButton) {
+                return;
+            }
+
+            if (!SpeechRecognition) {
+                guideVoiceButton.addEventListener('click', () => {
+                    guideStatus.textContent = 'В этом браузере голосовой ввод не поддерживается. Показываю единый ответ как на голосовой вопрос.';
+                    submitGuideQuestion('Голосовой вопрос');
+                });
+                return;
+            }
+
+            guideRecognition = new SpeechRecognition();
+            guideRecognition.lang = 'ru-RU';
+            guideRecognition.interimResults = false;
+            guideRecognition.maxAlternatives = 1;
+
+            guideVoiceButton.addEventListener('click', () => {
+                if (isGuideRecording) {
+                    guideRecognition.stop();
+                    return;
+                }
+
+                guideRecognition.start();
+            });
+
+            guideRecognition.addEventListener('start', () => {
+                isGuideRecording = true;
+                guideVoiceButton.classList.add('recording');
+                guideStatus.textContent = 'Слушаю вопрос...';
+            });
+
+            guideRecognition.addEventListener('result', (event) => {
+                const transcript = Array.from(event.results)
+                    .map((result) => result[0].transcript)
+                    .join(' ')
+                    .trim();
+
+                guideInput.value = transcript;
+                submitGuideQuestion(transcript || 'Голосовой вопрос');
+            });
+
+            guideRecognition.addEventListener('error', () => {
+                guideStatus.textContent = 'Голосовой вопрос не удалось распознать. Можно повторить или написать его вручную.';
+            });
+
+            guideRecognition.addEventListener('end', () => {
+                isGuideRecording = false;
+                guideVoiceButton.classList.remove('recording');
+
+                if (guideStatus.textContent === 'Слушаю вопрос...') {
+                    guideStatus.textContent = '';
+                }
+            });
+        }
+
+        // Навигация в модальном окне
+        async function showPrevImage() {
+            currentModalIndex = (currentModalIndex - 1 + currentPhotos.length) % currentPhotos.length;
+            const photo = currentPhotos[currentModalIndex];
+            modalImage.src = await getDisplayablePhotoSrc(photo);
+            modalImage.alt = photo.caption;
+        }
+
+        async function showNextImage() {
+            currentModalIndex = (currentModalIndex + 1) % currentPhotos.length;
+            const photo = currentPhotos[currentModalIndex];
+            modalImage.src = await getDisplayablePhotoSrc(photo);
+            modalImage.alt = photo.caption;
+        }
+
+        // Обработчики событий для галереи
+        galleryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                galleryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                filterPhotos(tab.dataset.category);
+            });
+        });
+
+        if (loadMoreBtn) {
+            loadMoreBtn.addEventListener('click', loadPhotos);
+        }
+
+        if (phoneButton) {
+            phoneButton.addEventListener('click', togglePhoneContacts);
+        }
+
+        if (addressButton) {
+            addressButton.addEventListener('click', toggleMonasteryAddress);
+        }
+
+        if (overviewVideoButton) {
+            overviewVideoButton.addEventListener('click', openOverviewVideoModal);
+        }
+
+        if (relicsOpenButton) {
+            relicsOpenButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                openRelicsModal();
+            });
+        }
+
+        if (scheduleModalOpenButton) {
+            scheduleModalOpenButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                openScheduleModal();
+            });
+        }
+
+        if (monasteryModalOpenButton) {
+            monasteryModalOpenButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                openMonasteryModal();
+            });
+        }
+
+        if (spiritualLifeOpenButton) {
+            spiritualLifeOpenButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                openSpiritualLifeModal();
+            });
+        }
+
+        if (xramGalleryOpenButton) {
+            xramGalleryOpenButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                openXramGalleryModal();
+            });
+        }
+
+        if (overviewVideoCloseButton) {
+            overviewVideoCloseButton.addEventListener('click', closeOverviewVideoModal);
+        }
+
+        if (relicsCloseButton) {
+            relicsCloseButton.addEventListener('click', closeRelicsModal);
+        }
+
+        if (scheduleCloseButton) {
+            scheduleCloseButton.addEventListener('click', closeScheduleModal);
+        }
+
+        if (monasteryCloseButton) {
+            monasteryCloseButton.addEventListener('click', closeMonasteryModal);
+        }
+
+        if (spiritualLifeCloseButton) {
+            spiritualLifeCloseButton.addEventListener('click', closeSpiritualLifeModal);
+        }
+
+        if (xramGalleryCloseButton) {
+            xramGalleryCloseButton.addEventListener('click', closeXramGalleryModal);
+        }
+
+        if (overviewVideoModal) {
+            overviewVideoModal.addEventListener('click', (event) => {
+                if (event.target === overviewVideoModal) {
+                    closeOverviewVideoModal();
+                }
+            });
+        }
+
+        if (relicsModal) {
+            relicsModal.addEventListener('click', (event) => {
+                if (event.target === relicsModal) {
+                    closeRelicsModal();
+                }
+            });
+        }
+
+        if (scheduleModal) {
+            scheduleModal.addEventListener('click', (event) => {
+                if (event.target === scheduleModal) {
+                    closeScheduleModal();
+                }
+            });
+        }
+
+        if (monasteryModal) {
+            monasteryModal.addEventListener('click', (event) => {
+                if (event.target === monasteryModal) {
+                    closeMonasteryModal();
+                }
+            });
+        }
+
+        if (spiritualLifeModal) {
+            spiritualLifeModal.addEventListener('click', (event) => {
+                if (event.target === spiritualLifeModal) {
+                    closeSpiritualLifeModal();
+                }
+            });
+        }
+
+        if (xramGalleryModal) {
+            xramGalleryModal.addEventListener('click', (event) => {
+                if (event.target === xramGalleryModal) {
+                    closeXramGalleryModal();
+                }
+            });
+        }
+
+        if (guideOpenButton) {
+            guideOpenButton.addEventListener('click', openGuideModal);
+        }
+
+        if (guideCloseButton) {
+            guideCloseButton.addEventListener('click', closeGuideModal);
+        }
+
+        if (guideForm) {
+            guideForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                submitGuideQuestion(guideInput.value);
+            });
+        }
+
+        if (guideModal) {
+            guideModal.addEventListener('click', (event) => {
+                if (event.target === guideModal) {
+                    closeGuideModal();
+                }
+            });
+        }
+
+        // Обработчики событий для модального окна
+        modalClose.addEventListener('click', closeModal);
+        modalPrev.addEventListener('click', showPrevImage);
+        modalNext.addEventListener('click', showNextImage);
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Клавиатурная навигация
+        document.addEventListener('keydown', (e) => {
+            if (xramGalleryModal && xramGalleryModal.classList.contains('active') && e.key === 'Escape') {
+                closeXramGalleryModal();
+                return;
+            }
+
+            if (spiritualLifeModal && spiritualLifeModal.classList.contains('active') && e.key === 'Escape') {
+                closeSpiritualLifeModal();
+                return;
+            }
+
+            if (relicsModal && relicsModal.classList.contains('active') && e.key === 'Escape') {
+                closeRelicsModal();
+                return;
+            }
+
+            if (scheduleModal && scheduleModal.classList.contains('active') && e.key === 'Escape') {
+                closeScheduleModal();
+                return;
+            }
+
+            if (monasteryModal && monasteryModal.classList.contains('active') && e.key === 'Escape') {
+                closeMonasteryModal();
+                return;
+            }
+
+            if (guideModal && guideModal.classList.contains('active') && e.key === 'Escape') {
+                closeGuideModal();
+                return;
+            }
+
+            if (overviewVideoModal && overviewVideoModal.classList.contains('active') && e.key === 'Escape') {
+                closeOverviewVideoModal();
+                return;
+            }
+
+            if (modal.classList.contains('active')) {
+                switch(e.key) {
+                    case 'Escape':
+                        closeModal();
+                        break;
+                    case 'ArrowLeft':
+                        showPrevImage();
+                        break;
+                    case 'ArrowRight':
+                        showNextImage();
+                        break;
+                }
+            }
+        });
+
+        // Анимация появления элементов при скролле
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const revealOnScroll = () => {
+            fadeElements.forEach((element) => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        revealOnScroll();
+
+        // Аккордеон
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+        accordionHeaders.forEach((header) => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const isOpen = header.classList.contains('active');
+
+                // Закрываем все аккордеоны
+                accordionHeaders.forEach((item) => {
+                    item.classList.remove('active');
+                    item.nextElementSibling.classList.remove('active');
+                });
+
+                // Открываем текущий, если он был закрыт
+                if (!isOpen) {
+                    header.classList.add('active');
+                    content.classList.add('active');
+                }
+            });
+        });
+
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (!href || href === '#') {
+                    return;
+                }
+
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            initGallery();
+            renderXramGallery();
+            setupGuideVoiceInput();
+            initMilkSlider();
+        });
+    </script>
+</body>
+</html>
