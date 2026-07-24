@@ -2946,7 +2946,7 @@
         }
 
         function getMilkImagePath(imageName) {
-            return encodeURI(`milk/${imageName}`);
+            return encodeURI(`${imageName}`);
         }
 
         function setMilkImageSrc(imageElement, imageName) {
@@ -2957,7 +2957,7 @@
             imageElement.src = getMilkImagePath(imageName);
             imageElement.onerror = () => {
                 imageElement.onerror = null;
-                imageElement.src = encodeURI(`Milk/${imageName}`);
+                imageElement.src = encodeURI(`${imageName}`);
             };
         }
 
